@@ -7,7 +7,7 @@ require (
 	github.com/go-sql-driver/mysql v1.7.1
 	github.com/storage-lock/go-mysql-storage v0.0.3-0.20230912011331-93f8153bb8b7
 	github.com/storage-lock/go-storage v0.1.0
-	github.com/storage-lock/go-storage-lock v0.0.6
+	github.com/storage-lock/go-storage-lock v0.1.0
 	github.com/stretchr/testify v1.11.1
 )
 
