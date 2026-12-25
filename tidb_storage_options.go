@@ -17,6 +17,10 @@ type TidbStorageOptions struct {
 
 	// 用于获取数据库连接
 	ConnectionManager storage.ConnectionManager[*sql.DB]
+
+	// TimeProvider 可选的外部时间源（NTP 等）。设置后 GetTime 不再查询数据库；
+	// 不设置则用数据库服务端时间。
+	TimeProvider storage.TimeProvider
 }
 
 func NewTidbStorageOptions() *TidbStorageOptions {
@@ -35,6 +39,12 @@ func (x *TidbStorageOptions) SetTableName(tableName string) *TidbStorageOptions 
 	return x
 }
 
+// SetTimeProvider 注入外部时间源，见字段 TimeProvider 的说明。传 nil 表示用服务端时间。
+func (x *TidbStorageOptions) SetTimeProvider(timeProvider storage.TimeProvider) *TidbStorageOptions {
+	x.TimeProvider = timeProvider
+	return x
+}
+
 func (x *TidbStorageOptions) Check() error {
 	if x.TableName == "" {
 		x.TableName = storage.DefaultStorageTableName
@@ -48,6 +58,7 @@ func (x *TidbStorageOptions) Check() error {
 func (x *TidbStorageOptions) toMysqlStorageOptions() *mysql_storage.MysqlStorageOptions {
 	opts := mysql_storage.NewMySQLStorageOptions().
 		SetTableName(x.TableName).
-		SetConnectionManager(x.ConnectionManager)
+		SetConnectionManager(x.ConnectionManager).
+		SetTimeProvider(x.TimeProvider)
 	return opts
 }
