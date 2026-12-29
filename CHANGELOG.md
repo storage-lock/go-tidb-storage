@@ -26,7 +26,8 @@ _发布日期：2023-08-06_
 
 - fix: update helper version & script host
 
-## Unreleased
+## v0.1.2
+_发布日期：2026-12-30_
 
 - chore: 删除误命名的 gitignore（正确文件 .gitignore 已存在）
-- build: 升级依赖到 go-storage/go-storage-lock v0.1.0
+
