@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- feat: 新增显式 `Health` 转发到内嵌 `MysqlStorage`（嵌入的 `*SqlBasedStorage` 也提供，但显式转发能让 nil 的 `MysqlStorage` 返回清晰错误而不是靠基类守卫兜底）；依赖升级到 go-sql-based-storage v0.1.6 / go-mysql-storage v0.1.3。
+- test: `health_test.go` 连真实 TiDB 覆盖健康 / 连接管理器 Shutdown 后 / 零值三条路径。
+
 ## v0.1.3
 _发布日期：2026-12-30_
 
